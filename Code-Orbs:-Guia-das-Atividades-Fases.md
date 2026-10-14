@@ -57,7 +57,7 @@ Esta fase introduz a representação do "peso" da informação, simulando o comp
 
 ### Visão do Professor (Como Configurar)
 
-* **Layout da Fase:**Definição de um limite rígido e exato para a capacidade total da mochila (ex: 12 slots).
+* **Layout da Fase:** Definição de um limite rígido e exato para a capacidade total da mochila (ex: 12 slots).
 
 * **Tamanho do Slot:** Escolha da métrica de visualização entre **1 byte por slot** (permitindo uma análise granular e exata do preenchimento da memória) ou **4 bytes por slot** (representação focada no conceito de "palavra", sendo necessário orientar o aluno sobre essa abstração em sala de aula).
 
