@@ -1,93 +1,66 @@
-# Base Pedagógica
-O Code Orbs foi idealizado para ser uma ferramenta prática de apoio ao ensino de programação básica, atuando na visualização de conceitos abstratos, como o funcionamento da memória e as propriedades dos tipos de dados computacionais.
+# Plano de Aula 
 
-Em sala de aula, recomenda-se a utilização deste jogo após a introdução teórica dos conceitos pelo professor. Em vez de substituir a explicação expositiva, o Code Orbs atua como uma representação metafórica dos fundamentos de variáveis, tipos de dados e alocação. O design do jogo foi estruturado de forma gradual para acomodar a heterogeneidade das turmas e evitar a sobrecarga cognitiva, mantendo o rigor técnico exigido no ensino superior.
-
----
-## Tipos de Fases e Progressão
-O jogo possui tres tipos de atividades/fases focadas na evoluçao gradual do entendimento do aluno
-
-1. **Tipagem**: Foco na capacidade de reconhecer e classificar valores brutos em seus tipos de dados apropriados.
-
-2. **Mochila**: Foco na experimentação espacial e no gerenciamento físico da memória
-
-3. **Mochila + Tipagem**: Desafio final de otimização de memória aliado à manipulação matemática, exigindo que o aluno categorize e resolva problemas análogos ao clássico Problema da Mochila (Knapsack Problem).
-
----
-# Detalhamento das Fases
-
-## Nível 1: Tipagem 
-
-O objetivo primário desta fase é focar puramente nas diferenças entre os tipos de dados e os valores numéricos apropriados para cada um, sem introduzir restrições rigorosas de espaço físico.
-### Visão do Estudante:
-* **Objetivo:** O aluno receberá valores brutos (números puros) em sua bancada. A missão é analisá-los e arrastá-los para a caixa de classificação correta (ex: Inteiros ou Decimais), demonstrando a capacidade de associar conceitos matemáticos a categorias computacionais.
-
-* **Desafio:** A Mochila não é utilizada nesta etapa. O foco é testar e reafirmar os conceitos básicos previamente apresentados em sala, consolidando a capacidade de relacionar os valores numéricos com suas tipagens adequadas.
-
-### Visão do Professor (Configuração)
-
-* **Texto Tutorial:** Definição de títulos introdutórios (ex: "O Mundo dos Orbes") e inclusão de um texto descritivo formulado pelo professor para guiar o foco do aluno.
-
-
-* **Layout da Fase:** Seleção das caixas de tipos de dados que serão exigidas e da quantidade de espaços (slots) necessários na bancada.
-
-
-* **Tamanho do Slot:** Configure como **4 bytes por slot**, trazendo a ideia computacional de uma "palavra" (word), simplificando a visualização inicial.
-
-
-* **Insumos:** Inserção de valores brutos iniciais variados diretamente na bancada (ex: 5, -10, 3.14).
-
-
-* **Critério de Estrelas:** Limitação do número máximo de movimentos para forçar o planejamento lógico antes da ação física, impulsionando a gamificação e a busca pela execução perfeita.
-
+O **Code Orbs** incentiva o modelo de sala de aula invertida, transformando a tela em um laboratório de experimentação guiada, junto do professor. Em vez de jogar todas as regras na cabeça do estudante de uma só vez, a pedagógia do jogo é dividida em **três tipologias de fases** que aumentam gradualmente a exigência cognitiva: **Fases de Tipagem**, **Fases de Mochila** e **Fases Híbridas**[cite].
 
 ---
 
-## Fase: Mochila 
-Esta fase introduz a representação do "peso" da informação, simulando o comportamento da memória do computador. O aluno descobre na prática que variáveis ocupam espaços físicos reais e limitados.
+##  Mapa Conceitual do Jogo
 
-### Visão do Estudante:
+Antes de entrar nas três modalidades de fase, o **Mapa Conceitual**:
 
-* **Objetivo:** A mochila possui um limite restrito de armazenamento. O aluno receberá Orbes coloridos já tipados (com pesos físicos predefinidos) e precisará organizá-los em seu interior sem ultrapassar a capacidade máxima, podendo experimentar diferentes arranjos lógicos para o mesmo problema.
+* **Os Orbes (Núcleo Laranja):** No centro de tudo está o **Orbe**, que possui um **valor** e um **tipo de dado**. Esse tipo é representado por uma **Cor** e define o **tamanho em slots** que o dado vai ocupar. Os números inteiros vestem tons frios, **Azul** para `Int` e **Azul-claro** para `short int` , enquanto a família de ponto flutuante usa **Vermelho** para `float`, **Rosa** para `Double`, **Amarelo** para `FP16` e **Laranja** para `FP8`.
+* **A Mochila (Núcleo Azul):** A **Mochila** representa a **Memória** física do computador, que é composta por uma sequência de **Bytes** e dividida em **Slots**, que podem ter 1 byte por slot ou 4, caso queira algo mais preciso ou mais facil de olhar. Dependendo do tipo de dado escolhido, um Orbe pode ocupar desde **1 de slot** (1 Byte, como o `FP8`) e **2 de slot** (2 Bytes, como `short int` e `FP16`), até **4 Slot** inteiro (4 Bytes, como `Int` e `float`) ou **8 Slots** (8 Bytes, no caso do custoso `Double`).
+* **A Bancada (Núcleo Verde):** A **Bancada** reúne três ferramentas para manipular os Orbes: o **Inspecionador**, que inspeciona os **Bytes** e o padrão do valor, o **Conversor**, que altera o **tipo de dado** e possivelmente o **valor**, podendo causar **erro de precisão** e a **Calculadora** ,que combina Orbes e também pode alterar seu **tipo de dado** e **valor**.
 
-* **Desafio:** Perceber visualmente que tipos distintos exigem espaços diferentes, sendo necessário calcular mentalmente os arranjos possíveis para alocar todos os valores solicitados.
-
-* **Consequências:** Forçar um orbe em um espaço menor que o seu peso resultará em falha física no encaixe. Caso o aluno tome ações que resultem em perda de precisão do valor original, será punido com a dedução de estrelas.
-
-
-### Visão do Professor (Como Configurar)
-
-* **Layout da Fase:** Definição de um limite rígido e exato para a capacidade total da mochila (ex: 12 slots).
-
-* **Tamanho do Slot:** Escolha da métrica de visualização entre **1 byte por slot** (permitindo uma análise granular e exata do preenchimento da memória) ou **4 bytes por slot** (representação focada no conceito de "palavra", sendo necessário orientar o aluno sobre essa abstração em sala de aula).
-
-* **Critério de Estrelas:** AA avaliação da melhor solução baseia-se no preenchimento otimizado dos slots (sem deixar lacunas desnecessárias) aliado ao menor número de movimentos possíveis.
-
-
+Cada uma das três modalidades de fase isola ou combina pedaços específicos desse mapa para ensinar os conceitos dos números sem sobrecarregar o aluno.
 
 ---
 
-## Fase: Mochila + Tipagem (Híbrida)
+## 1ª Fase de Tipagem
 
-Representa o desafio cognitivo mais complexo do Code Orbs, unindo a categorização à resolução estruturada do Knapsack Problem. O aluno precisa gerenciar simultaneamente a conversão de dados, cálculos matemáticos e a otimização de arquitetura.
+### Como funciona no jogo
+Nas fases do tipo **Tipagem**, a **Mochila** e a pressão por economizar bytes ainda não entram em cena. O aluno recebe na bancada **Orbes brutos**, que são esferas sem cor e sem tipo definido contendo apenas o número escrito. O objetivo é analisar a natureza daquele valor e arrastá-lo para a caixa coletora do tipo adequado.
 
-### Visão do Estudante:
+### Quais conceitos numéricos explorar na aula
+Esta modalidade foca na ligação `Orbe` $\rightarrow$ `valor` $\rightarrow$ `tipo de dado` do Mapa Conceitual e serve para quebrar dois vícios que o aluno traz da matemática escolar:
+1. **A diferença física entre valores inteiros e de ponto flutuante:** Na aula de matemática, $5 = 5,0$. Na computação, o simples ponto decimal muda toda a engenharia binária do número. Nas **[[Fases 1 e 2|Fases-1-a-12#fase-1-ponto-de-partida-inicial--tipagem]]**, ao tentar colocar o Orbe `5.0` na caixa de inteiros, o valor ira mudar e o aluno perdera o ponto flutuante, o professro deve auxilar o aluno a compreende que números inteiros (`5`, `-18`) contam unidades discretas em complemento de 2, enquanto números com ponto (`5.0`, `0.25`) exigem uma estrutura fracionária de ponto flutuante.
+2. **O peso computacional do Zero (`0.0`) e a variedade de fôrmas:** Para o iniciante, o zero significa "nada". Ao precisar classificar e guardar o Orbe `0.0` na **[[Fase 1|Fases-1-a-12#fase-1-ponto-de-partida-inicial--tipagem]]**, o estudante percebe que representar o nulo exige bits físicos e tipagem. Já na **[[Fase 2|Fases-1-a-12#fase-2-tipos-de-dados]]**, quando cada caixa passa a aceitar apenas 1 Orbe, o aluno descobre que "inteiro" e "decimal" não são tipos únicos, mas famílias inteiras de recipientes (`short int`, `int`, `fp8`, `fp16`, `float` e `double`).
 
-* **Objetivo:** Com um espaço crítico na mochila, o aluno recebe dados numéricos amplos e decimais. É necessário diferenciá-los, experimentar tipagens adequadas e organizar a compressão da informação para que caiba no hardware restrito.
+---
 
+## 2ª Fase de Mochila (*Knapsack*)
 
-* **Ferramentas Avançadas:** Uso do Conversor para transmutar valores originais para formatos computacionais mais leves (Short, FP8, FP16, Float) e da Calculadora para manipulações aritméticas na bancada.
+### Como funciona no jogo
+Nas fases do tipo **Mochila**, os Orbes já chegam na bancada **coloridos e tipados** simulando dados que o programa já recebeu de uma função ou pacote de rede, mas a soma dos seus tamanhos pode ultrapassa o limite de bytes da **Mochila**. Aqui o aluno ganha acesso às ferramentas da **Bancada** essas sendo: **Inspecionador**, **Conversor** e **Calculadora** e teria que transformar os Orbes para que todos caibam na memória sem destruir a informação.
 
+### Quais conceitos numéricos explorar na aula
+Esta modalidade ativa os ramos `Mochila` (Azul) e `Bancada` (Verde) do Mapa Conceitual e permite ao professor trabalhar quatro fenômenos centrais da arquitetura de computadores ao longo das **[[Fases 3 a 12|Fases-1-a-12#fase-3-esta-apertado]]**:
 
-* **Riscos e Consequências:** Comprimir grandes números em tipos de baixa capacidade causará falhas severas como **Overflow** ou **Underflow**. Alterações errôneas nas proporções binárias resultarão em erros de precisão e manipulação da **mantissa**, impactando negativamente na recompensa de desempenho.
+* **Bits Ociosos e *Downcasting* ([[Fase 3|Fases-1-a-12#fase-3-esta-apertado]]):** Não é dificil dos alunos acreditarem, por causa da matematematica, que o número `5` ocuparia menos espaço na RAM do que o número `50.000` dentro de um `int`. Colocando o Orbe `5 (int, 4 bytes)` e o `8.5 (double, 8 bytes)` no **Inspecionador**, o professor mostra dezenas de bits zerados que estão desperdiçando espaço físico na Mochila. O aluno usa o **Conversor** para reduzir os tipos, *downcasting*, para `short` (2B) e `float` (4B), aprendendo que quem dita o consumo de memória é o tipo escolhido, e não o valor isolado.
+* **Limites Binários e *Overflow* Estático vs. Aritmético ([[Fase 4|Fases-1-a-12#fase-4-problemas-do-short--agora-explodiu]] e [[Fase 6|Fases-1-a-12#fase-6-a-soma-explosiva-overflow-aritmetico]]):** Se tipos menores economizam RAM, por que não usamos `short int` (2 bytes) para tudo? Na Fase 4, ao tentar espremer o `int` `50.000` em um `short`, o valor estoura o limite de 16 bits (`32.767`) e sofre **Overflow**. Já na Fase 6, o professor mostra o *Overflow* em tempo de execução: `20.000` e `18.000` cabem perfeitamente em `short int` separados, mas explodem quando somados na **Calculadora** (`38.000`), ensinando o aluno a promover os tipos para `int` *antes* de calcular, dando uma noção do uso dos tipos de dados.
+* **Promoção de Tipos e Truncamento ([[Fase 5|Fases-1-a-12#fase-5-conversao-pela-adicao]] e [[Fase 7|Fases-1-a-12#fase-7-o-corte-seco-truncamento-vs-soma-exata]]):** Na Fase 5, sem o Conversor, o aluno descobre como a própria Calculadora transforma tipos por dominância (`double > float > int > short`)[cite: 3, 5]. Na Fase 7, aprende a diferença entre **truncar** a frio (`4.5` virando `4` ao ser forçado em `short`, causando **erro de precisão**) e somar duas frações (`4.5 + 3.5 = 8.0`) para só depois converter para inteiro sem perda.
+* **Anatomia IEEE 754, Quantização e *Underflow* ([[Fases 8 a 12|Fases-1-a-12#fase-8-a-ilusao-do-float-ieee-754-float-vs-double]]):** Usando o **Inspecionador**, o professor explora o equilíbrio entre **Expoente** (alcance) e **Mantissa** (precisão). O aluno vê o `float` arredondar números ímpares acima de $2^{24}$ (`16.777.219.0` virando `16.777.220.0` na Fase 8 e engolindo o `+ 1.0` na Fase 12), vê o `FP16` (2 bytes) economizar metade da memória com leve arredondamento em Pi/Euler mas estourar em Infinito acima de `65.504` (Fase 9), e testemunha o **Underflow** no `FP8` (1 byte), quando um número muito pequeno (`0.00008`) colapsa para `0.0` por falta de expoente negativo (Fase 10).
 
+---
 
+## 3ª Fases Híbridas
 
-### Visão do Professor (Como Configurar)
+### Como funciona no jogo
+As fases **Híbridas** funcionam como a síntese cognitiva de tudo o que o aluno aprendeu nas duas modalidades anteriores. Aqui, a tela junta os dois mundos: os Orbes nascem na bancada em **estado bruto (sem tipo e sem cor)**, mas o destino final não são caixas já com tipo, e sim uma **Mochila com limite rígido de bytes**.
 
-* **Ferramentas:** O docente possui liberdade para selecionar quais ferramentas de apoio estarão disponíveis: Conversores específicos de dados, o Inspecionador Binário e a Calculadora. Essa modularidade permite que o professor ajuste o nível de profundidade mecânica exigido do aluno.
+Para guardar um Orbe na Mochila, o estudante precisa primeiro passá-lo por uma **Estação de Tipagem** para "declarar" qual será o seu tipo (`short`, `int`, `fp8`, `fp16`, `float` ou `double`) e, logo em seguida, encaixá-lo nos slots da Mochila.
 
-* **Insumos:** Fornecimento de dados numéricos em estado puramente bruto na bancada (ex: 100000, 2.5).
+### Quais conceitos numéricos explorar na aula
+Esta modalidade simula exatamente o momento em que um programador vai declarar variáveis no código em uma linguagem como C ou configurar tipos em arrays do NumPy:
+1. **Dimensionamento Preventivo:** Nas fases de Mochila comuns, o aluno enxerga o desperdício porque o Orbe já vem grande e colorido; nas fases Híbridas, o Orbe é uma incógnita cinza. Se o aluno declarar um número pequeno como `int` ou um decimal simples como `double` por preguiça de analisar o valor, a Mochila enche antes da metade da fase.
+2. **Triagem Simultânea de Escala e Precisão:** Diante de um conjunto de números brutos como `12`, `45.000`, `1.5`, `0.0002` e `16.777.219.0`, o estudante precisa aplicar todo o Mapa Conceitual de cabeça antes de tocar nas estações de tipagem: distinguir inteiros de decimais, checar se o inteiro passa de `32.767` (`short` vs. `int`), verificar se a fração é uma potência de 2 simples que cabe em 1 byte (`FP8`), se corre risco de *Underflow* exigindo `FP16` ou se tem dígitos demais exigindo os 52 bits de mantissa de um `Double`.
 
+---
 
-* **Critério de Estrelas:** A pontuação máxima avalia a capacidade do aluno de guardar as informações consumindo o menor consumo de bytes possível (ex: identificando que um valor bruto pode ser alocado de forma segura como FP8) sem provocar erros estruturais como o overflow.
+## Quadro Comparativo das Modalidades para o Planejamento do Professor
+
+| Modalidade de Fase | Estado Inicial dos Orbes | Destino Final | Foco Pedagógico Principal | Quando usar na disciplina |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Tipagem (`TYPE_BOX`)** | Brutos (`RAW`, sem cor/peso) | Caixas de Tipo | Inferência básica: diferenciar inteiros de ponto flutuante (`5` vs `5.0`), entender negativos e o peso do zero (`0.0`). | Primeiros 15 minutos da aula introdutória de variáveis e tipos. |
+| **2. Mochila (`MOCHILA`)** | Já tipados e coloridos | Mochila limitada em Bytes | Experimentar limites de hardware com o Conversor, Calculadora e Inspecionador (*Overflow*, *Underflow*, Truncamento e Mantissa). | Desenvolvimento central da aula para construir o modelo mental da RAM. |
+| **3. Híbrida (`RAW_MOCHILA`)** | Brutos (`RAW`, sem cor/peso) | Estação de Tipagem $\rightarrow$ Mochila em Bytes | Síntese e autonomia: obrigar o aluno a dimensionar e declarar o tipo exato de cada dado do zero para caber na memória. | Fechamento do módulo ou avaliação prática antes de escrever código em C / Python. |
