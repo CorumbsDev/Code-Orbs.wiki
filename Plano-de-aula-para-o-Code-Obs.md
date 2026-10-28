@@ -1,6 +1,6 @@
 # Catálogo de Fases 
 
-Esta página reúne todas as **16 fases** do **Code Orbs**, divididas entre as modalidades **Tipagem**, **Mochila** e **Híbrida**, detalhando o que o estudante encontra na tela, como acontece a experimentação prática em cada desafio e quais parâmetros podem ser configurados no jogo ou no Módulo de Autoria.
+Esta página reúne todas as **14 fases** do **Code Orbs**, divididas entre as modalidades **Tipagem**, **Mochila** e **Híbrida**, detalhando o que o estudante encontra na tela, como acontece a experimentação prática em cada desafio e quais parâmetros podem ser configurados no jogo ou no Módulo de Autoria.
 
 ### Pesos Físicos de Referência no Jogo
 * **`FP8` (Orbe Branco):** `1 byte` 
@@ -25,10 +25,8 @@ Esta página reúne todas as **16 fases** do **Code Orbs**, divididas entre as m
 | **10** | O Abismo do Underflow | Mochila | 5 bytes - slots de 1B | `1.5 (fp16)`, `2.25 (fp16)`, `0.5 (fp16)`, `0.00008 (fp16)` | Conversor (`fp8`, `fp16`) |
 | **11** | Quantização em Lote | Mochila | 7 bytes - slots de 1B | `1.25`, `3.5`, `3.33333`, `120.0`, `1000.0` (todos `float`) | Conversores (`fp8`, `fp16`, `short`, `float`) |
 | **12** | O Mestre dos Dados | Mochila  | 15 bytes - slots de 1B | `30k (short)`, `10k (short)`, `16.777.216.0 (float)`, `1.0 (float)`, `0.0005 (double)`, `1.5 (double)` | Arsenal Completo |
-| **13** | Do Zero ao Byte | Híbrida | 10 bytes - slots de 4B | `15`, `-300`, `4.5`, `0.5` | Conversor (`short`, `int`, `fp16`, `float`, `double`) |
-| **14** | Olho Clínico nos Limites | Híbrida | 12 bytes - slots de 4B) | `100`, `30.000`, `45.000`, `2.5` | Conversor (`short`, `int`, `float`, `double`) |
-| **15** | A Escada de Precisão | Híbrida | 11 bytes - slots de 4B | `1.5`, `0.0002`, `16.777.219.0` | Conversor (`fp8`, `fp16`, `float`, `double`) |
-| **16** | O Arquiteto de Sistema  | Híbrida  | 13 bytes - slots de 4B | `12`, `-40.000`, `0.25`, `0.00008`, `3.1415926`  | Todas as 6 Conversores de Tipagem |
+| **13** | Primeira Declaração | Híbrida | 10 bytes - slots de 4B | `15`, `-300`, `4.5`, `0.5` | Conversor (`short`, `int`, `fp16`, `float`, `double`) |
+| **14** | O Arquiteto de Sistema  | Híbrida  | 13 bytes - slots de 4B | `12`, `-40.000`, `0.25`, `0.00008`, `3.1415926`  | Todas as 6 Conversores de Tipagem |
 
 ---
 
