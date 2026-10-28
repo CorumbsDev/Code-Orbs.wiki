@@ -173,11 +173,10 @@ Esta página reúne todas as **16 fases** do **Code Orbs**, divididas entre as m
 
 ---
 
-## Fase 13: Do Zero ao Byte — Primeira Declaração
+## Fase 13: Primeira Declaração
 - Na bancada estão 4 orbes brutos cinzas (`RAW`): `15`, `-300`, `4.5` e `0.5`. No centro ficam as Estações de Tipagem (`short int`, `int`, `fp16`, `float`, `double`), e à esquerda está uma Mochila de **10 bytes**. Se o aluno tentar batizar um número decimal (`4.5` ou `0.5`) nas estações `short` ou `int`, a estação bloqueia a entrada por perda da parte fracionária. Se ele batizar `15` e `-300` na estação `int` (4B cada = 8B) e `4.5` e `0.5` na estação `float` (4B cada = 8B), os orbes ganham cor, mas somam 16 bytes e travam a Mochila de 10 bytes! O aluno experimenta então dimensionar cada variável com economia antes de alocar: batiza `15` e `-300` na estação `short int` (2B + 2B = 4B) e distribui `4.5` e `0.5` entre `float` (4B) e `fp16` (2B), fechando os 10 bytes da mochila.
 
 - **Configurações da Fase:**
-  - **Modalidade:** `RAW_MOCHILA` (Tipagem Bruta + Mochila).
   - **Mochila:** 10 bytes *(10 slots de 1 byte cada)*.
   - **Ferramentas:** Estações de Tipagem (`short int`, `int`, `fp16`, `float`, `double`).
   - **Insumo Inicial (`RAW`):** `"15"` ; `"-300"` ; `"4.5"` ; `"0.5"`
@@ -185,35 +184,11 @@ Esta página reúne todas as **16 fases** do **Code Orbs**, divididas entre as m
 
 ---
 
-## Fase 14: Olho Clínico nos Limites — Triagem de Escala
-- A bancada traz 4 orbes brutos (`RAW`): `100`, `30.000`, `45.000` e `2.5`. A Mochila possui **12 bytes** de capacidade, e as estações abertas são `short int` (2B), `int` (4B), `float` (4B) e `double` (8B). O aluno precisa descobrir quais inteiros brutos cabem em 2 bytes e qual exige 4 bytes. Se ele arrastar o orbe bruto `45.000` para a estação `short int`, a estação recusa a tipagem acusando **Overflow** (pois `45.000 > 32.767`). Por outro lado, se ele jogar `30.000` na estação `int` (4B) por medo de estourar, vai faltar espaço na mochila no final. Ele experimenta e confirma que `100` e `30.000` passam na estação `short int` (2B + 2B = 4B), `45.000` vai na estação `int` (4B) e `2.5` vai na estação `float` (4B), preenchendo os 12 bytes exatos.
 
-- **Configurações da Fase:**
-  - **Modalidade:** `RAW_MOCHILA`
-  - **Mochila:** 12 bytes *(12 slots de 1 byte cada)*.
-  - **Ferramentas:** Estações de Tipagem (`short int`, `int`, `float`, `double`).
-  - **Insumo Inicial (`RAW`):** `"100"` ; `"30000"` ; `"45000"` ; `"2.5"`
-  - **Mediação:** Questionar os alunos antes de arrastarem os orbes: *"Olhando apenas para `30.000` e `45.000`, os dois parecem números da mesma família das dezenas de milhar. Por que a estação `short` aceita o primeiro de braços abertos e bloqueia o segundo?"*
-
----
-
-## Fase 15: A Escada de Precisão — Triagem de Ponto Flutuante
-- Na bancada há apenas 3 orbes brutos (`RAW`), todos fracionários: `1.5`, `0.0002` e `16.777.219.0`. A Mochila tem **11 bytes**, e as estações de ponto flutuante (`fp8` de 1B, `fp16` de 2B, `float` de 4B e `double` de 8B) estão abertas. As estações de tipagem da modalidade híbrida rejeitam qualquer conversão que degrade o número bruto. Ao testar os orbes nas estações, o aluno vivencia a escada completa da norma IEEE 754. Tentar tipar `16.777.219.0` na estação `float` (4B) é bloqueado por perda de precisão na mantissa; o aluno é obrigado a usar a estação `double` (**8 bytes**). Restam apenas **3 bytes** vagos na Mochila! Tentar tipar `0.0002` na estação `fp8` (1B) é bloqueado por **Underflow**; ele usa então a estação `fp16` (**2 bytes**). O último byte da Mochila é preenchido tipando `1.5` na estação `fp8` (**1 byte**), somando `8B + 2B + 1B = 11 bytes`.
-
-- **Configurações da Fase:**
-  - **Modalidade:** `RAW_MOCHILA`
-  - **Mochila:** 11 bytes *(11 slots de 1 byte cada)*.
-  - **Ferramentas:** Estações de Tipagem (`fp8`, `fp16`, `float`, `double`).
-  - **Insumo Inicial (`RAW`):** `"1.5"` ; `"0.0002"` ; `"16777219.0"`
-  - **Mediação:** Destacar como três números com vírgula exigem arquiteturas completamente diferentes: um pede mantissa gigante (`double`), outro pede proteção contra o zero (`fp16`) e o terceiro é uma potência de 2 tão simples que vive feliz em 1 único byte (`fp8`).
-
----
-
-## Fase 16: O Arquiteto de Sistema — Síntese Bruta Final
+## Fase 14: O Arquiteto de Sistema 
 - A bancada traz 5 orbes brutos (`RAW`) de naturezas completamente diferentes: `12`, `-40.000`, `0.25`, `0.00008` e `3.1415926`. Todas as 6 Estações de Tipagem estão ativas e a Mochila tem **13 bytes**. É o desafio definitivo de declaração de variáveis. O estudante precisa encontrar a estação exata para cada um dos 5 números brutos sem errar o orçamento de 13 bytes da memória RAM. O `12` entra na estação `short int` (**2 bytes**). O `-40.000` passa do limite inferior de 16 bits (`-32.768`) e é bloqueado no `short`, exigindo a estação `int` (**4 bytes**). O `0.25` é uma potência de 2 exata e vai para a estação `fp8` (**1 byte**). O `0.00008` sofre *Underflow* no `fp8` e entra na estação `fp16` (**2 bytes**). Por fim, `3.1415926` tem 7 dígitos decimais que perdem precisão no `fp16`, entrando na estação `float` (**4 bytes**). A alocação final na mochila bate `2B + 4B + 1B + 2B + 4B = 13 bytes exatos`.
 
 - **Configurações da Fase:**
-  - **Modalidade:** `RAW_MOCHILA`
   - **Mochila:** 13 bytes *(13 slots de 1 byte cada)*.
   - **Ferramentas:** Todas as Estações de Tipagem (`short int`, `int`, `fp8`, `fp16`, `float`, `double`).
   - **Insumo Inicial (`RAW`):** `"12"` ; `"-40000"` ; `"0.25"` ; `"0.00008"` ; `"3.1415926"`
