@@ -1,53 +1,57 @@
-# Catálogo de Fases 
+# Catálogo de Fases
 
-Esta página reúne todas as **14 fases** do **Code Orbs**, divididas entre as modalidades **Tipagem**, **Mochila** e **Híbrida**, detalhando o que o estudante encontra na tela, como acontece a experimentação prática em cada desafio e quais parâmetros podem ser configurados no jogo ou no Módulo de Autoria.
+Esta página reúne todas as 14 fases do **Code Orbs**, divididas entre as modalidades **Tipagem**, **Mochila** e **Híbrida**, detalhando o que o estudante encontra na tela, como acontece a experimentação prática em cada desafio e quais parâmetros podem ser configurados no jogo ou no Módulo de Autoria.
 
 ### Pesos Físicos de Referência no Jogo
-* **`FP8` (Orbe Branco):** `1 byte` 
-* **`Short Int` (Orbe Azul-claro) / `FP16` (Orbe Amarelo):** `2 bytes` 
-* **`Int` (Orbe Azul) / `Float` (Orbe Vermelho):** `4 bytes`
-* **`Double` (Orbe Rosa):** `8 bytes`
+- **FP8 (Orbe Branco):** 1 byte
+- **Short Int (Orbe Azul-claro) / FP16 (Orbe Amarelo):** 2 bytes
+- **Int (Orbe Azul) / Float (Orbe Vermelho):** 4 bytes
+- **Double (Orbe Rosa):** 8 bytes
 
 ---
 
-## Lista Geral das Fases 
+## Lista Geral das Fases
+
 | Fase | Nome da Fase | Modalidade | Limite / Mochila | Insumos na Bancada | Ferramentas Ativas |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | Ponto de Partida Inicial / Tipagem | Tipagem | 2 int e 3 floats | `5`, `-18`, `5.0`, `0.25`, `0.0`, `10.5` | Caixas (`int` / `float`) |
+| **1** | Ponto de Partida Inicial | Tipagem | 2 ints e 4 floats | `5`, `-18`, `5.0`, `0.25`, `0.0`, `10.5` | Caixas (`int` / `float`) + Inspecionador |
 | **2** | Tipos de Dados | Tipagem | 1 orbe por tipo | `5`, `-18`, `5.0`, `0.25`, `0.0`, `10.5` | Caixas de Tipo (`short`, `int`, `float`, `double`, `fp16`, `fp8`) |
-| **3** | Está Apertado | Mochila | 8 bytes - slots de 1B | `10 (short)`, `5 (int)`, `8.5 (double)` | Conversor (`short`, `int`, `float`, `double`) |
-| **4** | Agora Explodiu | Mochila | 8 bytes - slots de 1B | `15.000 (int)`, `32.000 (int)`, `50.000 (int)` | Conversor (`short`, `int`) |
-| **5** | Conversão pela Adição | Mochila | 8 bytes - slots de 1B | `100 (short)`, `0.25 (float)`, `10.5 (double)` | Calculadora |
-| **6** | A Soma Explosiva | Mochila | 6 bytes - slots de 1B | `20.000 (short)`, `18.000 (short)`, `5.000 (short)` | Calculadora + Conversor (`short`, `int`) |
-| **7** | O Corte Seco | Mochila | 6 bytes - slots de 1B | `4.5 (float)`, `3.5 (float)`, `2.25 (double)` | Calculadora + Conversor |
-| **8** | A Ilusão do Float | Mochila | 12 bytes - slots de 1B | `16.777.219.0 (double)`, `1.024.5 (double)` | Conversor (`float`, `double`) |
-| **9** | Espremendo a Mantissa | Mochila | 8 bytes - slots de 1B | `3.1415926 (float)`, `2.7182818 (float)`, `500.000.0 (float)` | Conversor (`fp16`, `float`) |
-| **10** | O Abismo do Underflow | Mochila | 5 bytes - slots de 1B | `1.5 (fp16)`, `2.25 (fp16)`, `0.5 (fp16)`, `0.00008 (fp16)` | Conversor (`fp8`, `fp16`) |
-| **11** | Quantização em Lote | Mochila | 7 bytes - slots de 1B | `1.25`, `3.5`, `3.33333`, `120.0`, `1000.0` (todos `float`) | Conversores (`fp8`, `fp16`, `short`, `float`) |
-| **12** | O Mestre dos Dados | Mochila  | 15 bytes - slots de 1B | `30k (short)`, `10k (short)`, `16.777.216.0 (float)`, `1.0 (float)`, `0.0005 (double)`, `1.5 (double)` | Arsenal Completo |
-| **13** | Primeira Declaração | Híbrida | 10 bytes - slots de 4B | `15`, `-300`, `4.5`, `0.5` | Conversor (`short`, `int`, `fp16`, `float`, `double`) |
-| **14** | O Arquiteto de Sistema  | Híbrida  | 13 bytes - slots de 4B | `12`, `-40.000`, `0.25`, `0.00008`, `3.1415926`  | Todas as 6 Conversores de Tipagem |
+| **3** | Está Apertado | Mochila | 8 bytes - slots de 1B | `10 (short)`, `5 (int)`, `8.5 (double)` | Inspecionador + Conversor (`short`, `int`, `float`, `double`) |
+| **4** | Agora Explodiu | Mochila | 8 bytes - slots de 1B | `15.000 (int)`, `32.000 (int)`, `50.000 (int)` | Inspecionador + Conversor (`short`, `int`) |
+| **5** | Conversão pela Adição | Mochila | 8 bytes - slots de 1B | `100 (short)`, `0.25 (float)`, `10.5 (double)` | Calculadora (1 uso) + Inspecionador |
+| **6** | A Soma Explosiva | Mochila | 6 bytes - slots de 1B | `20.000 (short)`, `18.000 (short)`, `5.000 (short)` | Calculadora + Inspecionador + Conversor (`short`, `int`) |
+| **7** | O Corte Seco | Mochila | 6 bytes - slots de 1B | `4.5 (float)`, `3.5 (float)`, `2.25 (double)` | Calculadora + Inspecionador + Conversor |
+| **8** | A Ilusão do Float | Mochila | 12 bytes - slots de 1B | `16.777.219.0 (double)`, `1.024.5 (double)` | Inspecionador + Conversor (`float`, `double`) |
+| **9** | Espremendo a Mantissa | Mochila | 8 bytes - slots de 1B | `3.1415926 (float)`, `2.7182818 (float)`, `500.000.0 (float)` | Inspecionador + Conversor (`fp16`, `float`) |
+| **10** | O Abismo do Underflow | Mochila | 5 bytes - slots de 1B | `1.5 (fp16)`, `2.25 (fp16)`, `0.5 (fp16)`, `0.00008 (fp16)` | Inspecionador + Conversor (`fp8`, `fp16`) |
+| **11** | Quantização em Lote | Mochila | 7 bytes - slots de 1B | `1.25`, `3.5`, `3.33333`, `120.0`, `1000.0` (todos `float`) | Inspecionador + Conversores (`fp8`, `fp16`, `short`, `float`) |
+| **12** | O Mestre dos Dados | Mochila | 15 bytes - slots de 1B | `30k (short)`, `10k (short)`, `16.777.216.0 (float)`, `1.0 (float)`, `0.0005 (double)`, `1.5 (double)` | Arsenal Completo |
+| **13** | Primeira Declaração | Híbrida | 10 bytes - slots de 1B | `15`, `-300`, `4.5`, `0.5` (Brutos / `RAW`) | Estações de Tipagem (`short`, `int`, `fp16`, `float`, `double`) |
+| **14** | O Arquiteto de Sistema | Híbrida | 13 bytes - slots de 1B | `12`, `-40.000`, `0.25`, `0.00008`, `3.1415926` (Brutos / `RAW`) | Todas as 6 Estações de Tipagem |
 
 ---
 
 # Parte 1: Fases de Tipagem
 
-## Fase 1: Ponto de Partida Inicial 
-* O aluno começa o jogo e é introduzido à interface e verá à direita, na bancada, vê 6 orbes esperando classificação: dois inteiros (`5` e `-18`) e quatro com ponto decimal (`5.0`, `0.25`, `0.0` e `10.5`). À esquerda, em vez de uma mochila com limite de peso, existem duas grandes Caixas Coletoras identificadas `Int`, com 2 espaços e `Float`, com 4 espaços. O aluno arrasta os orbes da bancada para dentro das caixas. Se ele tentar colocar `5.0` ou `0.0` na caixa `Int` levado pelo hábito da matemática onde $5 = 5,0$, o orbe muda viszualmente para mostrar a falha de conversão (mudança ao valor inicial). Ao testar o **Inspecionador**, ele nota que números com `.0` têm estrutura interna de ponto flutuante e que o zero (`0.0`) também ocupa lugar e exige tipo. Para vencer com 3 estrelas, basta colocar `5` e `-18` na caixa `Int`, e `5.0`, `0.25`,`10,5` e `0.0` na caixa `Float` sem desperdiçar movimentos.
-* **Configurações da Fase:**
-  - **Tipo de Fase:** Tipagem
-  - **Limite de Alocação:** 2 Ints e 4 Floats .
+## Fase 1: Ponto de Partida Inicial
+- O aluno começa o jogo, é introduzido à interface e vê à direita, na bancada, 6 orbes esperando classificação: dois inteiros (`5` e `-18`) e quatro com ponto decimal (`5.0`, `0.25`, `0.0` e `10.5`). À esquerda, em vez de uma mochila com limite de peso, existem duas grandes Caixas Coletoras identificadas como `Int`, com 2 espaços, e `Float`, com 4 espaços. O aluno arrasta os orbes da bancada para dentro das caixas. Se ele tentar colocar `5.0` ou `0.0` na caixa `Int` (levado pelo hábito da matemática onde $5 = 5,0$), o orbe muda visualmente para mostrar a falha de conversão (mudança em relação ao valor inicial). Ao testar o **Inspecionador**, ele nota que números com `.0` têm estrutura interna de ponto flutuante e que o zero (`0.0`) também ocupa lugar e exige tipo. Para vencer com 3 estrelas, basta colocar `5` e `-18` na caixa `Int`, e `5.0`, `0.25`, `10.5` e `0.0` na caixa `Float` sem desperdiçar movimentos.
+
+- **Configurações da Fase:**
+  - **Tipo de Fase:** Tipagem (`TYPE_BOX`).
+  - **Limite de Alocação:** 2 `Int` e 4 `Float`.
+  - **Ferramentas:** Caixas Coletoras (`Int`, `Float`) e Inspecionador.
   - **Insumo Inicial:** `5` ; `5.0` ; `-18` ; `0.25` ; `0.0` ; `10.5`
   - **Mediação:** Ressaltar a diferença estrutural de `5.0` para `5` e mostrar que `0.0` não apenas ocupa espaço real para representar um valor nulo, como também exige um tipo específico.
-
 
 ---
 
 ## Fase 2: Tipos de Dados
-* O aluno vê a bancada que traz exatamente os mesmos 5 valores da Fase 1 (`5`, `-18`, `5.0`, `0.25` e `0.0`), mas o lado esquerdo da tela mudou: agora existem 6 caixas diferentes (`short int`, `int`, `fp8`, `fp16`, `float` e `double`), e cada caixa possui **apenas 1 único slot disponível**. Assim que o aluno coloca o primeiro inteiro (ex: `5`) na caixa `int`, ela fica cheia e trava. Para guardar o `-18`, ele é obrigado a experimentar a caixa `short int`. O mesmo acontece com os quatro números de ponto flutuante (`5.0`, `0.25`,`10.5`  e `0.0`): ele precisa distribuí-los entre `double`, `float`, `fp16` e fp8`, descobrindo na prática que todas essas caixas aceitam frações potências de 2 exatas, mas vestem os orbes com cores e tamanhos diferentes.
-* **Configurações da Fase:**
-  - **Tipo de Fase:** Tipagem
+- O aluno vê na bancada exatamente os mesmos 6 valores da Fase 1 (`5`, `-18`, `5.0`, `0.25`, `0.0` e `10.5`), mas o lado esquerdo da tela mudou: agora existem 6 caixas diferentes (`short int`, `int`, `fp8`, `fp16`, `float` e `double`), e cada caixa possui **apenas 1 único slot disponível**. Assim que o aluno coloca o primeiro inteiro (ex: `5`) na caixa `int`, ela fica cheia e trava. Para guardar o `-18`, ele é obrigado a experimentar a caixa `short int`. O mesmo acontece com os quatro números de ponto flutuante (`5.0`, `0.25`, `10.5` e `0.0`): ele precisa distribuí-los entre `double`, `float`, `fp16` e `fp8`, descobrindo na prática que todas essas caixas aceitam frações potências de 2 exatas, mas vestem os orbes com cores e tamanhos diferentes.
+
+- **Configurações da Fase:**
+  - **Tipo de Fase:** Tipagem (`TYPE_BOX`).
   - **Limite de Alocação:** Máximo de 1 orbe por tipo de dado (`short int`, `int`, `fp8`, `fp16`, `float`, `double`).
+  - **Ferramentas:** Caixas de Tipagem Expandida e Inspecionador.
   - **Insumo Inicial:** `5` ; `5.0` ; `-18` ; `0.25` ; `0.0` ; `10.5` *(Igual à Fase 1)*
   - **Mediação:** Fazer uma apresentação rápida e provocativa sobre cada tipo de dado, questionando os alunos sobre o motivo de a computação precisar de tantas variações para guardar números.
 
@@ -56,10 +60,11 @@ Esta página reúne todas as **14 fases** do **Code Orbs**, divididas entre as m
 # Parte 2: Fases de Mochila
 
 ## Fase 3: Está Apertado
-* As caixas desaparecem e dão lugar à **Mochila ** à esquerda, exibindo uma grade de **8 bytes**. Na bancada à direita estão 3 orbes já coloridos e tipados: um `10` azul-claro (`short`, 2B), um `5` azul (`int`, 4B) e um enorme `8.5` rosa (`double`, 8B). Quando o aluno tenta arrastar os três orbes direto para a mochila, percebe o bloqueio físico: se colocar o `double (8.5)`, ele sozinho consome todos os 8 slots e não sobra espaço para mais nada; se colocar o `short (10)` e o `int (5)`, gasta 6 bytes e o `double` não entra. Se o aluno usar o **Conversor** para transformar o `8.5` em inteiro (`int` ou `short`), um aviso de perda de precisão aparece o `.5` é cortado e ele perde 1 estrela. A experimentação correta é olhar os bits ociosos no **Inspecionador**, converter o `int (5)` para `short (2B)` e o `double (8.5)` para `float (4B)`, encaixando `2B + 2B + 4B = 8 bytes` sem perder precisão.
-* **Configurações da Fase:**
+- As caixas desaparecem e dão lugar à **Mochila** à esquerda, exibindo uma grade de **8 bytes**. Na bancada à direita estão 3 orbes já coloridos e tipados: um `10` azul-claro (`short`, 2B), um `5` azul (`int`, 4B) e um enorme `8.5` rosa (`double`, 8B). Quando o aluno tenta arrastar os três orbes direto para a mochila, percebe o bloqueio físico: se colocar o `double (8.5)`, ele sozinho consome todos os 8 slots e não sobra espaço para mais nada; se colocar o `short (10)` e o `int (5)`, gasta 6 bytes e o `double` não entra. Se o aluno usar o **Conversor** para transformar o `8.5` em inteiro (`int` ou `short`), um aviso de perda de precisão aparece (o `.5` é cortado e ele perde 1 estrela). A experimentação correta é olhar os bits ociosos no **Inspecionador**, converter o `int (5)` para `short (2B)` e o `double (8.5)` para `float (4B)`, encaixando `2B + 2B + 4B = 8 bytes` sem perder precisão.
+
+- **Configurações da Fase:**
   - **Mochila:** 8 bytes *(8 slots de 1 byte cada)*.
-  - **Ferramentas:** Conversor (`short int`, `int`, `float`, `double`).
+  - **Ferramentas:** Inspecionador e Conversor (`short int`, `int`, `float`, `double`).
   - **Insumo Inicial:** `10 (short)` ; `5 (int)` ; `8.5 (double)`
   - **Mediação:** Deixar os alunos experimentarem o bloqueio físico da mochila e retomar os conceitos de conversão e precisão sob a ótica do peso em bytes. Usar o Inspecionador para mostrar os bits zeros "inúteis" (ociosos) dentro do `int (5)` e do `double (8.5)`.
   - **Vitória e 3 Estrelas:** Solução ótima `"10_s, 5_s, 8.5_f"`.
@@ -67,23 +72,26 @@ Esta página reúne todas as **14 fases** do **Code Orbs**, divididas entre as m
 ---
 
 ## Fase 4: Agora Explodiu
-* A Mochila continua como na ultima fase. Na bancada estão 3 orbes azuis do tipo `int` (4 bytes cada, somando 12 bytes): `15.000`, `32.000` e `50.000`.Como aprendeu na fase anterior que reduzir `int` (4B) para `short` (2B) economiza metade do espaço, o aluno tenta passar os três orbes pelo **Conversor** para `short int`. Nos orbes `15.000` e `32.000`, a conversão funciona perfeitamente. Porém, ao jogar o `50.000` no Conversor para `short`, dispara o alerta de **Overflow**: o valor ultrapassa o limite de 16 bits (`32.767`) e estoura. O aluno percebe na prática que o `50.000` precisa continuar sendo um `int` de 4 bytes, enquanto os outros dois ficam como `short` de 2 bytes cada (`2B + 2B + 4B = 8 bytes`).
-* **Configurações da Fase:**
+- A Mochila continua como na última fase (8 bytes). Na bancada estão 3 orbes azuis do tipo `int` (4 bytes cada, somando 12 bytes): `15.000`, `32.000` e `50.000`. Como aprendeu na fase anterior que reduzir `int` (4B) para `short` (2B) economiza metade do espaço, o aluno tenta passar os três orbes pelo **Conversor** para `short int`. Nos orbes `15.000` e `32.000`, a conversão funciona perfeitamente. Porém, ao jogar o `50.000` no Conversor para `short`, dispara o alerta de **Overflow**: o valor ultrapassa o limite de 16 bits (`32.767`) e estoura. O aluno percebe na prática que o `50.000` precisa continuar sendo um `int` de 4 bytes, enquanto os outros dois ficam como `short` de 2 bytes cada (`2B + 2B + 4B = 8 bytes`).
+
+- **Configurações da Fase:**
   - **Mochila:** 8 bytes *(8 slots de 1 byte cada)*.
   - **Ferramentas:** Inspecionador e Conversor (`short int`, `int`).
   - **Insumo Inicial:** `15.000 (int)` ; `32.000 (int)` ; `50.000 (int)`
   - **Mediação:** Provocar o aluno a tentar economizar espaço em todos os orbes para que ele testemunhe o estouro acontecer e use o Inspecionador para ver o bit de sinal sendo invadido pelo número `50.000`.
   - **Vitória e 3 Estrelas:** Solução ótima `"15000_s, 32000_s, 50000_i"`.
 
+---
+
 ## Fase 5: Conversão pela Adição
-- A Mochila tem **8 bytes**, e na bancada estão três orbes de tipos diferentes somando 14 bytes: `100` (`short`, 2B), `0.25` (`float`, 4B) e `10.5` (`double`, 8B). O painel do **Conversor está desligado**; apenas a **Calculadora** e o **Inspecionador** estão disponíveis na bancada. Sem o Conversor para encolher o `double`, o aluno é forçado a usar a Calculadora para fundir os orbes pela adição e reduzir a quantidade de itens, com uso limitado da mesma. Ao testar combinações, ele descobre a regra de promoção de tipos da máquina: quando junta dois tipos diferentes na Calculadora, o resultado puxa o tipo mais forte (ou a precisão escolhida na operação), podendo consumir os 8 bytes inteiros se mantiver tudo em `double` ou perder casas decimais se tentar forçar um resultado inteiro. Ao somar preservando as frações em `float` (4B) junto ao orbe restante, ele fecha os 8 bytes da mochila.
+- A Mochila tem **8 bytes** (ou 10 bytes caso o `double` não seja convertido na soma), e na bancada estão três orbes de tipos diferentes: `100` (`short`, 2B), `0.25` (`float`, 4B) e `10.5` (`double`, 8B — ou `float`, 4B). O painel do **Conversor está desligado**; apenas a **Calculadora** (com 1 uso limitado) e o **Inspecionador** estão disponíveis na bancada. Sem o Conversor para encolher tipos isoladamente, o aluno é forçado a usar a Calculadora para fundir dois orbes pela adição e reduzir o espaço total ocupado. Ao testar combinações, ele descobre a regra de promoção de tipos da máquina: quando junta dois tipos diferentes na Calculadora, o resultado puxa o tipo mais abrangente (ou a precisão escolhida na operação), podendo lotar a mochila se promover o orbe errado para `double` ou perder casas decimais se forçar um resultado inteiro. Ao somar preservando as frações junto ao orbe restante, ele fecha exatamente o espaço da mochila.
 
 - **Configurações da Fase:**
-  - **Mochila:** 8 bytes *(8 slots de 1 byte cada)*.
-  - **Ferramentas:** Calculadora (uso limitado) e Inspecionador.
-  - **Insumo Inicial:** `100 (short int)` ; `0.25 (float)` ; `10.5 (double)`
-  - **Mediação:** Mostrar na prática o comportamento da soma entre tipos diferentes (coerção/promoção de tipos), destacando como a escolha do tipo resultante impacta diretamente a precisão ou o consumo da mochila.
-  - **Vitória e 3 Estrelas:** Solução ótima `"100.25_f, 10.5_f"`.
+  - **Mochila:** 8 bytes *(8 slots de 1 byte cada)* — *Nota: usar `10.5 (float)` para fechar 8B (`100.25_f + 10.5_f`), ou Mochila de 10 bytes para `10.5 (double)` (`100_s + 10.75_d`)*.
+  - **Ferramentas:** Calculadora (1 uso) e Inspecionador.
+  - **Insumo Inicial:** `100 (short int)` ; `0.25 (float)` ; `10.5 (double / float)`
+  - **Mediação:** Mostrar na prática o comportamento da soma entre tipos diferentes (coerção/promoção de tipos), destacando como a escolha dos operandos impacta diretamente a precisão ou o consumo da mochila.
+  - **Vitória e 3 Estrelas:** Solução ótima `"100.25_f, 10.5_f"` *(em 8B)* ou `"100_s, 10.75_d"` *(em 10B)*.
 
 ---
 
@@ -171,23 +179,28 @@ Esta página reúne todas as **14 fases** do **Code Orbs**, divididas entre as m
 
 ---
 
+# Parte 3: Fases Híbridas
+
 ## Fase 13: Primeira Declaração
 - Na bancada estão 4 orbes brutos cinzas (`RAW`): `15`, `-300`, `4.5` e `0.5`. No centro ficam as Estações de Tipagem (`short int`, `int`, `fp16`, `float`, `double`), e à esquerda está uma Mochila de **10 bytes**. Se o aluno tentar batizar um número decimal (`4.5` ou `0.5`) nas estações `short` ou `int`, a estação bloqueia a entrada por perda da parte fracionária. Se ele batizar `15` e `-300` na estação `int` (4B cada = 8B) e `4.5` e `0.5` na estação `float` (4B cada = 8B), os orbes ganham cor, mas somam 16 bytes e travam a Mochila de 10 bytes! O aluno experimenta então dimensionar cada variável com economia antes de alocar: batiza `15` e `-300` na estação `short int` (2B + 2B = 4B) e distribui `4.5` e `0.5` entre `float` (4B) e `fp16` (2B), fechando os 10 bytes da mochila.
 
 - **Configurações da Fase:**
+  - **Modalidade:** Híbrida (`RAW_MOCHILA`).
   - **Mochila:** 10 bytes *(10 slots de 1 byte cada)*.
   - **Ferramentas:** Estações de Tipagem (`short int`, `int`, `fp16`, `float`, `double`).
   - **Insumo Inicial (`RAW`):** `"15"` ; `"-300"` ; `"4.5"` ; `"0.5"`
   - **Mediação:** Fazer um paralelo direto com a declaração de variáveis no código: *"Quando você escreve `int x = 15;` sem pensar, está gastando o dobro da memória que precisava. Qual é a menor fôrma segura para cada um desses 4 números?"*
+  - **Vitória e 3 Estrelas:** Solução ótima `"15_s, -300_s, 4.5_f, 0.5_fp16"`.
 
 ---
 
-
-## Fase 14: O Arquiteto de Sistema 
+## Fase 14: O Arquiteto de Sistema
 - A bancada traz 5 orbes brutos (`RAW`) de naturezas completamente diferentes: `12`, `-40.000`, `0.25`, `0.00008` e `3.1415926`. Todas as 6 Estações de Tipagem estão ativas e a Mochila tem **13 bytes**. É o desafio definitivo de declaração de variáveis. O estudante precisa encontrar a estação exata para cada um dos 5 números brutos sem errar o orçamento de 13 bytes da memória RAM. O `12` entra na estação `short int` (**2 bytes**). O `-40.000` passa do limite inferior de 16 bits (`-32.768`) e é bloqueado no `short`, exigindo a estação `int` (**4 bytes**). O `0.25` é uma potência de 2 exata e vai para a estação `fp8` (**1 byte**). O `0.00008` sofre *Underflow* no `fp8` e entra na estação `fp16` (**2 bytes**). Por fim, `3.1415926` tem 7 dígitos decimais que perdem precisão no `fp16`, entrando na estação `float` (**4 bytes**). A alocação final na mochila bate `2B + 4B + 1B + 2B + 4B = 13 bytes exatos`.
 
 - **Configurações da Fase:**
+  - **Modalidade:** Híbrida (`RAW_MOCHILA`).
   - **Mochila:** 13 bytes *(13 slots de 1 byte cada)*.
   - **Ferramentas:** Todas as Estações de Tipagem (`short int`, `int`, `fp8`, `fp16`, `float`, `double`).
   - **Insumo Inicial (`RAW`):** `"12"` ; `"-40000"` ; `"0.25"` ; `"0.00008"` ; `"3.1415926"`
   - **Mediação:** Fechar a atividade mostrando que o aluno acabou de usar 5 tipos diferentes da computação com desperdício zero de memória RAM, sabendo justificar matematicamente o porquê de cada escolha.
+  - **Vitória e 3 Estrelas:** Solução ótima `"12_s, -40000_i, 0.25_fp8, 0.00008_fp16, 3.1415926_f"`.
