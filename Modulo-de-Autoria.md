@@ -19,8 +19,6 @@ Para distribuir trilhas customizadas em sala de aula sem depender de servidores 
 * **Exportação/Importação via CSV:** Gera uma representação textual estruturada que pode ser copiada, salva ou editada em planilhas.
 * **Código QR (`COB1:`):** Codifica a sequência customizada em um QR Code na tela do professor, permitindo que os alunos carreguem o desafio imediatamente via navegador ou dispositivo móvel.
 
-> **Nota técnica:** A serialização via CSV e QR Code é projetada para ser enxuta e pode omitir metadados avançados (como regras específicas de estrelas ou listas muito extensas). Para fases altamente curadas, recomenda-se salvar a sequência no formato nativo de recursos do editor (`.tres`).
-
 ## Ver também
 * [[Guia Docente e Plano de Aula|Guia-Docente]]
 * [[Catálogo de Fases|Catalogo-de-Fases]]
