@@ -1,31 +1,37 @@
-# Guia Docente e Plano de Aula
+# Guia Docente
 
-Este guia apoia professores na utilização das [[14 fases do Code Orbs|Catalogo-de-Fases]] como um laboratório de experimentação guiada em disciplinas introdutórias de programação e ensino básico.
+Este guia apresenta os fundamentos pedagógicos e as orientações de mediação para professores utilizarem o **Code Orbs** como laboratório de experimentação guiada em disciplinas introdutórias de programação e no ensino básico. Para a condução prática em sala, consulte o [[Plano de Aula|Plano-de-Aula]].
 
 ## Fundamentação Pedagógica
 
-O modelo de aprendizagem do jogo combina três pilares teóricos:
-1. **Aprendizagem Experiencial (Kolb):** O estudante constrói o conhecimento por tentativa e erro controlado, testando conversões e observando o efeito físico imediato na memória.
-2. **Pensamento Computacional (Wing):** Emprega *abstração* (isolando a sintaxe da linguagem nas fases iniciais) e *decomposição* (analisando tamanho em bytes e estrutura de bits antes de alocar).
-3. **Gamificação (Deterding et al.):** Utiliza restrição de recursos, sistema de estrelas, conquistas pedagógicas e retorno visual imediato para engajar na resolução de problemas.
+O desenho instrucional do **Code Orbs** articula três referenciais complementares para ensinar tipos de dados e representação em memória sem sobrecarregar o iniciante com sintaxe textual prematura:
 
-## Lendo o Mapa Conceitual em Sala
+### 1. Aprendizagem Experiencial (David Kolb)
+Em vez de apresentar tabelas de bytes e regras de conversão apenas de forma expositiva, o jogo conduz o estudante pelos quatro estágios do ciclo experiencial de **Kolb**:
+* **Experiência Concreta:** O aluno manipula diretamente os [[Orbes|Tipos-de-Dados-e-Orbes]], arrasta-os para caixas, testa o *Conversor* e combina valores na *Calculadora*.
+* **Observação Reflexiva:** O ambiente devolve pistas visuais imediatas — falta de espaço na [[Mochila|Mecanicas-e-Ferramentas]], selos de degradação no orbe e a decomposição bit a bit no *Inspecionador Binário* (expondo por que `50.000` estoura em 16 bits ou por que `0.00008` colapsa para `0.0` em `FP8`).
+* **Conceituação Abstrata:** A partir do fenômeno observado, o docente formaliza os conceitos subjacentes (complemento de dois, sinal/expoente/mantissa na norma IEEE 754, promoção implícita e declaração de tipos).
+* **Experimentação Ativa:** Nas etapas seguintes e nas fases híbridas finais, o estudante aplica os critérios recém-construídos para tomar decisões autônomas sob orçamentos de memória cada vez mais restritos.
 
-Antes de iniciar as fases, recomenda-se apresentar o **Mapa Conceitual** do jogo explicando os três núcleos de cores:
-* **Núcleo Laranja (Orbes e Identidade):** Cada orbe tem valor, tipo e cor (tons frios para inteiros — Azul `int`, Azul-claro `short int`; e Vermelho `float`, Rosa `double`, Amarelo `FP16` e Branco `FP8` para ponto flutuante).
-* **Núcleo Azul (Mochila e Hardware):** Representa a memória física em bytes dividida em *slots* (de 1/4 de slot no `FP8` até 2 slots no `double`).
-* **Núcleo Verde (Bancada e Ferramentas):** Reúne o Inspecionador, o Conversor e a Calculadora para transformar dados e revelar erros de precisão.
+### 2. Pensamento Computacional (Jeannette Wing)
+O jogo exercita pilares centrais do **Pensamento Computacional** antes mesmo de o aluno escrever código em C ou Python:
+* **Abstração:** Isola temporariamente estruturas de controle (`if`, `while`), funções e ponteiros para focar exclusivamente na relação entre **valor**, **tipo**, **precisão** e **custo físico em bytes**.
+* **Decomposição:** Diante de um conjunto de dados que excede a capacidade da Mochila, o estudante aprende a decompor o problema item a item — avaliando para cada número seu intervalo de grandeza, presença de fração e tolerância a erro.
+* **Reconhecimento de Padrões e Generalização:** Ao repetir comparações entre tipos inteiros e ponto flutuante (Fases 1 a 12), o aluno consolida heurísticas de escolha que culminam na triagem livre de valores brutos (`RAW`) nas fases híbridas.
 
-## Roteiro de Aula Sugerido (100 minutos)
+### 3. Gamificação e *Scaffolding* Pedagógico (Deterding et al.; Vygotsky)
+A progressão das [[14 fases|Catalogo-de-Fases]] combina elementos lúdicos significativos (*meaningful gamification*) com retirada gradual de apoios (*scaffolding*):
+* **Restrição como motor cognitivo:** A capacidade limitada da Mochila (inspirada no Problema da Mochila) torna o uso eficiente de memória uma condição concreta de vitória, e não apenas uma recomendação teórica.
+* **Avaliação em três estrelas:** Separa *completar o objetivo* (1ª estrela), *eficiência de movimentos* (2ª estrela) e *fidelidade matemática sem degradações indesejadas* (3ª estrela), incentivando o refinamento da solução além do mínimo aceitável.
+* **Retirada progressiva de andaimes:** Nas fases iniciais, o Conversor e o Inspecionador guiam a descoberta; em fases intermediárias e avançadas, ferramentas são restringidas (como desligar o Conversor na Fase 5 ou limitar usos da Calculadora) para estimular raciocínio prévio. Caso necessário, o professor pode ajustar esse *scaffolding* no [[Módulo de Autoria|Modulo-de-Autoria]].
 
-| Bloco da Aula | Tempo | Fases Aplicadas | Foco da Mediação do Professor |
-| :--- | :--- | :--- | :--- |
-| **1. Quebra-Gelo: O que é um Tipo?** | 15 min | [[Fase 1 e Fase 2|Catalogo-de-Fases#parte-1-fases-de-tipagem]] | Discutir por que `5 != 5.0` no computador e por que `0.0` ocupa memória física e exige tipo. |
-| **2. O Aperto da Memória e Overflow** | 25 min | [[Fases 3, 4 e 6|Catalogo-de-Fases#parte-2-fases-de-mochila]] | Mostrar bits zerados ociosos no Inspecionador e explicar o teto de `32.767` em 16 bits (`short int`). |
-| **3. Aritmética e Transformação** | 20 min | [[Fases 5 e 7|Catalogo-de-Fases#parte-2-fases-de-mochila]] | Explicar promoção implícita na Calculadora e a diferença entre truncar frações ativas e somar decimais antes da conversão. |
-| **4. Segredos do Ponto Flutuante** | 25 min | [[Fases 8 a 12|Catalogo-de-Fases#parte-2-fases-de-mochila]] | Demonstrar Sinal/Expoente/Mantissa, o limite de $2^{24}$ no `float` e *Underflow* em `FP8`. |
-| **5. Síntese: Declarando Tipos** | 15 min | [[Fases 13 e 14|Catalogo-de-Fases#parte-3-fases-hibridas]] | Conectar a escolha das Estações de Tipagem com a declaração real de tipos em C e Python/NumPy. |
+## Mediação Docente e Uso Pedagógico do Erro
+
+* **O erro como instrumento de descoberta:** *Overflow*, *underflow* e truncamento não devem ser tratados apenas como "erro de fase", mas como resultados físicos reprodutíveis. Sempre que um aviso surgir, incentive o estudante a abrir o **Inspecionador Binário** para observar quais bits mudaram (como a invasão do bit de sinal em inteiros ou os hexágonos de expoente todos em `1` gerando `Inf`).
+* **Ponte para a programação textual:** Ao concluir a sequência, utilize o **Transpilador Python/NumPy** (`code_orbs_fases.py`) para mostrar que cada arraste e conversão feitos visualmente correspondem a instruções reais com `np.int16`, `np.int32`, `np.float16`, `np.float32` e `np.float64`.
 
 ## Ver também
+* [[Plano de Aula|Plano-de-Aula]]
 * [[Catálogo de Fases|Catalogo-de-Fases]]
+* [[Mecânicas e Ferramentas|Mecanicas-e-Ferramentas]]
 * [[Módulo de Autoria|Modulo-de-Autoria]]

@@ -1,6 +1,6 @@
 # Code Orbs
 
-**Code Orbs** é um jogo educativo (*serious game*) de quebra-cabeça voltado ao ensino de **tipos de dados** e **representação física em memória** para estudantes do ensino básico e de períodos iniciais de Computação (CS1). Desenvolvido como Trabalho de Conclusão de Curso em Ciência da Computação na **UTFPR (Câmpus Campo Mourão)**, o projeto transforma o gerenciamento de memória em uma experiência tátil e visual antes de introduzir a sintaxe rígida de linguagens textuais.
+**Code Orbs** é um jogo educativo (*serious game*) de quebra-cabeça voltado ao ensino de **tipos de dados** e **representação física em memória** para estudantes do ensino básico e de períodos iniciais de Computação. Desenvolvido como Trabalho de Conclusão de Curso em Ciência da Computação na **UTFPR (Câmpus Campo Mourão)**, o projeto transforma o gerenciamento de memória em uma experiência tátil e visual antes de introduzir a sintaxe rígida de linguagens textuais.
 
 | Ficha Técnica | Detalhes |
 | :--- | :--- |
@@ -21,8 +21,9 @@ O **Code Orbs** atua no meio desse caminho: isola laços de repetição, condici
 
 ## Estrutura do Projeto
 
-* **[[Mecânicas e Ferramentas|Mecanicas-e-Ferramentas]]**: Metáfora da *Bancada*, *Orbes* e *Mochila*, ferramentas de manipulação (*Conversor*, *Calculadora* e *Inspecionador Binário*) e transpilador para Python/NumPy.
+* **[[Mecânicas e Ferramentas|Mecanicas-e-Ferramentas]]**: Metáfora e Mapa Conceitual (*Orbes*, *Mochila* e *Bancada*), ferramentas de manipulação (*Conversor*, *Calculadora* e *Inspecionador Binário*) e transpilador para Python/NumPy.
 * **[[Tipos de Dados e Orbes|Tipos-de-Dados-e-Orbes]]**: Pesos em bytes, codificação em complemento de dois, norma IEEE 754 e fenômenos de baixo nível (*Overflow*, *Underflow*, *Truncamento* e *Quantização*).
 * **[[Catálogo de Fases|Catalogo-de-Fases]]**: Detalhamento completo das 14 fases da campanha base divididas em *Tipagem*, *Mochila* e *Híbrida*.
 * **[[Módulo de Autoria|Modulo-de-Autoria]]**: Editor docente para criar e adaptar fases sem programar, com compartilhamento via CSV e Código QR.
-* **[[Guia Docente e Plano de Aula|Guia-Docente]]**: Fundamentação pedagógica (*Kolb*, *Wing* e *Deterding*), leitura do Mapa Conceitual e roteiro prático para aula de 100 minutos.
+* **[[Guia Docente|Guia-Docente]]**: Fundamentação pedagógica (*Kolb*, *Wing*, *Deterding et al.* e *scaffolding*) e orientações de mediação em sala.
+* **[[Plano de Aula|Plano-de-Aula]]**: Roteiro prático de 100 minutos com contextualização para a turma e condução dos 5 blocos de fases.

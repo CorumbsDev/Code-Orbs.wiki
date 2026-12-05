@@ -92,5 +92,6 @@ Triagem definitiva de 5 valores brutos (`12`, `-40.000`, `0.25`, `0.00008` e `3.
 * **Modalidade:** `RAW_MOCHILA` | **Mochila:** 13 bytes | **Solução ótima:** `12_s, -40000_i, 0.25_fp8, 0.00008_fp16, 3.1415926_f`
 
 ## Ver também
-* [[Guia Docente e Plano de Aula|Guia-Docente]]
+* [[Guia Docente|Guia-Docente]]
+* [[Plano de Aula|Plano-de-Aula]]
 * [[Módulo de Autoria|Modulo-de-Autoria]]

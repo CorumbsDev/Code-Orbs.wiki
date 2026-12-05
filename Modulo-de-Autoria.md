@@ -20,5 +20,6 @@ Para distribuir trilhas customizadas em sala de aula sem depender de servidores 
 * **Código QR (`COB1:`):** Codifica a sequência customizada em um QR Code na tela do professor, permitindo que os alunos carreguem o desafio imediatamente via navegador ou dispositivo móvel.
 
 ## Ver também
-* [[Guia Docente e Plano de Aula|Guia-Docente]]
+* [[Guia Docente|Guia-Docente]]
+* [[Plano de Aula|Plano-de-Aula]]
 * [[Catálogo de Fases|Catalogo-de-Fases]]

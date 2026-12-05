@@ -8,4 +8,5 @@
 * [[Módulo de Autoria (Docente)|Modulo-de-Autoria]]
 
 ### Para Professores
-* [[Guia Docente e Plano de Aula|Guia-Docente]]
+* [[Guia Docente|Guia-Docente]]
+* [[Plano de Aula|Plano-de-Aula]]

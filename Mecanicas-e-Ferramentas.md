@@ -2,11 +2,13 @@
 
 No **Code Orbs**, os conceitos abstratos de memória computacional são traduzidos em uma interface dividida em três núcleos interdependentes: **Orbes**, **Mochila** e **Bancada**.
 
-## A Metáfora do Jogo
+## A Metáfora do Jogo e Mapa Conceitual
 
-* **Orbes (Núcleo Laranja):** Esferas coloridas que dão corpo aos valores numéricos. Cada cor identifica um [[tipo de dado|Tipos-de-Dados-e-Orbes]] e define o seu "peso" físico em bytes e a fração de *slot* ocupada.
-* **Mochila (Núcleo Azul):** Representa a memória RAM do computador. É uma grade com limite rígido de bytes (organizada em *slots* fixos). Tentar guardar dados pesados demais esgota o espaço disponível e impede a alocação dos orbes restantes.
-* **Bancada (Núcleo Verde):** Espaço de trabalho onde o jogador manipula, analisa e transforma os orbes antes de alocá-los na Mochila ou nas Caixas de Tipagem.
+A interface e o **Mapa Conceitual** do **Code Orbs** organizam-se em torno de três núcleos visuais de cores interdependentes:
+
+* **Núcleo Laranja — Orbes e Identidade:** Esferas coloridas que dão corpo aos valores numéricos. Cada cor identifica o [[tipo de dado|Tipos-de-Dados-e-Orbes]] (tons frios para inteiros — Azul `int` e Azul-claro `short int`; Vermelho `float`, Rosa `double`, Amarelo `FP16` e Branco `FP8` para ponto flutuante; e Cinza `RAW` para valores ainda sem tipo) e define seu "peso" físico em bytes e a fração de *slot* ocupada.
+* **Núcleo Azul — Mochila e Hardware:** Representa a memória RAM física do computador. É uma grade com limite rígido em bytes dividida em *slots* fixos (variando de `1/4` de *slot* no `FP8` até `2` *slots* no `double`). Tentar guardar dados pesados demais esgota o espaço disponível e impede a alocação dos orbes restantes.
+* **Núcleo Verde — Bancada e Ferramentas:** Espaço de trabalho que reúne o *Inspecionador Binário*, o *Conversor* e a *Calculadora*. É onde o jogador analisa os bits internos, transforma os orbes e revela fenômenos de precisão antes de alocá-los na Mochila ou nas Caixas de Tipagem.
 
 ## Ferramentas da Bancada
 
